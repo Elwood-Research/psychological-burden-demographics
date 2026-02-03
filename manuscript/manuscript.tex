@@ -1,0 +1,170 @@
+\documentclass[12pt, letterpaper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{setspace}
+\doublespacing
+\usepackage{mathptmx} % Times New Roman-ish
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% --- STROBE Diagram Style ---
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=white!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=white!30]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+% --- Title Information ---
+\title{Socioeconomic and Racial Disparities in Cumulative Psychological Burden: A National Study of US Adults}
+\author{Elwood Research}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The Psychological Burden Index (PBI) was developed as a composite measure to quantify the intersection of mental health, physiological stress, and social determinants. Using data from the National Health and Nutrition Examination Survey (NHANES) 2017-2018 cycle (n=4,525), we analyzed disparities in PBI across demographic and socioeconomic groups. The PBI integrates standardized scores from depression symptoms, self-rated health, sleep duration, cognitive difficulty, food security, and body mass index. Results reveal a stark monotonic relationship between income and psychological burden, with individuals below the poverty line experiencing significantly higher burden (Mean = 1.83, SE = 0.14) compared to those in the highest income bracket (Mean = -1.65, SE = 0.07). Significant racial disparities were also observed, with Non-Hispanic Black and Hispanic participants bearing a higher burden than Non-Hispanic White and Asian participants. Despite the national scale of the data, geographic masking of specific states and counties limits localized mapping, emphasizing the need for demographic-based strategies to address the cumulative burden in vulnerable populations.
+\end{abstract}
+
+\newpage
+
+\section{Introduction}
+
+The measurement of psychological distress in public health has traditionally relied on isolated scales, such as the Patient Health Questionnaire-9 (PHQ-9) for depression or the General Anxiety Disorder-7 (GAD-7) for anxiety. However, human stress is a multi-dimensional phenomenon that transcends single diagnostic categories. The concept of "allostatic load" suggests that the cumulative wear and tear on the body and mind, resulting from chronic exposure to social and environmental stressors, is a more robust predictor of long-term health outcomes \citep{Seeman2014}. 
+
+Despite the recognition of this complexity, there is a lack of integrated indices that combine mental health indicators with physiological and social determinants in a way that is accessible for national-level policy analysis. The Psychological Burden Index (PBI) aims to fill this gap by synthesizing indicators of mental health, sleep hygiene, physical health (BMI), and social stability (food security).
+
+A recurring challenge in national health surveillance, particularly with the National Health and Nutrition Examination Survey (NHANES), is the tension between data granularity and participant privacy. While researchers and policymakers often request high-resolution national maps to identify "hotspots" of psychological burden, NHANES employs rigorous geographic masking. State-level and county-level identifiers are restricted to protect the confidentiality of participants in the multi-stage, clustered sampling design. Consequently, direct geographic mapping of psychological burden is not possible with public-use data. Instead, this study focuses on the demographic "mapping" of burden across the nation, identifying the socioeconomic and racial contours of vulnerability that exist within the masked variance units (MVUs) of the American landscape.
+
+\section{Methods}
+
+\subsection{Data Source and Study Population}
+This study utilized data from the 2017-2018 cycle of the National Health and Nutrition Examination Survey (NHANES), a cross-sectional study designed to assess the health and nutritional status of adults and children in the United States. NHANES uses a complex, multi-stage, probability sampling design to produce a representative sample of the non-institutionalized U.S. civilian population.
+
+\subsection{Construction of the Psychological Burden Index (PBI)}
+The PBI is a composite score designed to capture a holistic view of an individual's psychological and physiological stress. The index incorporates six components:
+\begin{enumerate}
+    \item \textbf{Depressive Symptoms}: Total score from the PHQ-9 (0-27) \citep{Kroenke2001}.
+    \item \textbf{General Health}: Self-reported health status (1 = Excellent to 5 = Poor).
+    \item \textbf{Sleep Duration Deviation}: The absolute deviation from the recommended 7.5 hours of sleep per night \citep{Chen2017, Beydoun2014}.
+    \item \textbf{Cognitive Difficulty}: Self-reported serious difficulty concentrating, remembering, or making decisions.
+    \item \textbf{Food Security}: Household food security status (1 = Full food security to 4 = Very low food security) \citep{Luo2021, Wang2020}.
+    \item \textbf{Body Mass Index (BMI)}: Measured BMI in $kg/m^2$.
+\end{enumerate}
+
+Each continuous component (PHQ-9, Sleep Deviation, BMI) was standardized using Z-score transformation. Categorical components were either assigned weighted scores based on their severity or standardized based on their distribution. The final PBI is the arithmetic sum of these standardized components, where a higher score indicates a greater psychological and physiological burden.
+
+\subsection{Statistical Analysis}
+To ensure the representativeness of the findings, all analyses incorporated the NHANES complex survey design elements, including sample weights (\texttt{WTMEC2YR}), strata (\texttt{SDMVSTRA}), and primary sampling units (\texttt{SDMVPSU}). 
+
+Data cleaning followed a strict protocol. Continuous variables were screened for extreme outliers; observations with a Z-score absolute value greater than 4 ($|z| > 4$) were excluded to remove biologically or statistically implausible values. For categorical variables, levels with less than 5\% membership in the sample were excluded or collapsed to ensure statistical stability and participant privacy.
+
+\subsection{Geographic Masking and Variance Estimation}
+Due to the confidentiality requirements of NHANES, specific geographic identifiers such as State or County are not available in the public-use datasets. NHANES instead provides Masked Variance Units (MVUs) which allow researchers to calculate accurate standard errors and variances that account for the clustered nature of the sample without revealing the specific locations of the clusters. This study respects these privacy constraints by focusing on national-level demographic patterns rather than specific geographic localizations.
+
+\section{Results}
+
+\subsection{Analytic Sample and Selection Flow}
+The initial NHANES 2017-2018 sample consisted of 9,254 participants. After merging relevant datasets and excluding participants with missing component data, extreme outliers, and small categorical cells, the final analytic sample included 4,525 adults. The selection process is detailed in the STROBE flow diagram (Figure \ref{fig:strobe}).
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[node distance=2cm]
+        \node (n1) [startstop] {Initial Sample (n=9,254)};
+        \node (n2) [process, below of=n1] {After Merging Datasets (n=5,533)};
+        \node (n3) [process, below of=n2] {Complete Case Analysis (n=4,738)};
+        \node (n4) [process, below of=n3] {Outlier Removal $|z| > 4$ (n=4,649)};
+        \node (n5) [startstop, below of=n4] {Final Analytic Sample (n=4,525)};
+        
+        \draw [arrow] (n1) -- (n2);
+        \draw [arrow] (n2) -- (n3);
+        \draw [arrow] (n3) -- (n4);
+        \draw [arrow] (n4) -- (n5);
+    \end{tikzpicture}
+    \caption{STROBE Flow Diagram of Participant Selection.}
+    \label{fig:strobe}
+\end{figure}
+
+\subsection{Sample Characteristics}
+The demographics of the study population are presented in Table \ref{tab:demographics}. The average age of the sample was 47.19 years (SD = 17.68). The sample was approximately balanced by gender (51.08\% female) and was racially diverse, reflecting the national population distribution with a significant representation of Non-Hispanic White (64.01\%), Non-Hispanic Black (10.64\%), and Hispanic (15.30\%) participants.
+
+\begin{table}[H]
+    \centering
+    \caption{Demographic Characteristics of the Study Population (n=4,525)}
+    \label{tab:demographics}
+    \input{../04-analysis/outputs/tables/demographics.tex}
+    \vspace{1ex}
+    \raggedright
+    \small
+    Note: Percentages and means are weighted to be nationally representative.
+\end{table}
+
+\subsection{Distribution of the Psychological Burden Index}
+The distribution of the PBI across the study population is shown in Figure \ref{fig:pbi_dist}. The index is centered around zero, with a standard deviation of 3.25. The distribution shows a slight right skew, indicating a subset of the population experiencing disproportionately high levels of cumulative burden.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../04-analysis/outputs/figures/pbi_distribution.png}
+    \caption{Distribution of the Psychological Burden Index (PBI) in the US Adult Population.}
+    \label{fig:pbi_dist}
+\end{figure}
+
+\subsection{Socioeconomic and Racial Disparities}
+The analysis revealed profound disparities in psychological burden across income and racial groups (Table \ref{tab:pbi_demographics}). The most significant predictor of burden was the Family Income-to-Poverty Ratio (PIR). There was a clear monotonic trend: individuals in the lowest income bracket (PIR < 1.0) had a mean PBI of 1.83 (SE = 0.14), while those in the highest bracket (PIR > 4.0) had a mean PBI of -1.65 (SE = 0.07).
+
+Racial disparities were also evident. Non-Hispanic Black participants (Mean = 0.52, SE = 0.10) and Mexican American participants (Mean = 0.31, SE = 0.11) exhibited significantly higher burden levels compared to Non-Hispanic White participants (Mean = -0.67, SE = 0.08). Non-Hispanic Asian participants showed the lowest levels of burden (Mean = -1.84, SE = 0.10).
+
+\begin{table}[H]
+    \centering
+    \caption{Mean Psychological Burden Index (PBI) by Demographic Groups}
+    \label{tab:pbi_demographics}
+    \input{../04-analysis/outputs/tables/pbi_by_demographics.tex}
+    \vspace{1ex}
+    \raggedright
+    \small
+    Note: Higher scores indicate greater psychological and physiological burden. All estimates are weighted.
+\end{table}
+
+\section{Discussion}
+
+The results of this study demonstrate that psychological burden is not evenly distributed across the American population. By using a composite index (PBI) that integrates mental health, physical health, and social determinants, we have identified a sharp socioeconomic and racial gradient in cumulative stress.
+
+\subsection{The Socioeconomic Gradient}
+The nearly 3.5-point difference in mean PBI between the lowest and highest income brackets suggests that financial instability is a primary driver of psychological and physiological "wear and tear." This finding aligns with the "scarcity mindset" theory and the broader literature on the social determinants of health, which argues that the chronic stress of poverty impacts nearly every facet of human functioning, from sleep quality to cognitive bandwidth \citep{Luo2021, Wang2020}.
+
+\subsection{Racial Disparities and Cumulative Burden}
+The elevated PBI among Non-Hispanic Black and Hispanic communities reflects the "double burden" of socioeconomic disadvantage and systemic racial stressors. The fact that these disparities remain visible even when using a national survey like NHANES highlights the persistence of racial inequities in health outcomes. Interestingly, the lower burden observed in Non-Hispanic Asian participants may be influenced by the "healthy immigrant effect" or cultural differences in the reporting of mental health symptoms, warranting further specialized study.
+
+\subsection{Addressing Geographic Limitations}
+A central question in health geography is the location of vulnerable populations. While this study identifies *who* is burdened, it cannot identify *where* they are with precision due to the geographic masking in NHANES data. The use of Masked Variance Units (MVUs) prevents the creation of national state-level maps. While this may be frustrating for local policymakers, it serves a critical role in protecting participant privacy and ensuring the continued viability of national health surveys. 
+
+However, the lack of geographic data does not preclude geographic action. By "mapping" the burden onto demographic characteristics, policymakers can target interventions toward the social profiles most at risk—low-income communities and marginalized racial groups—regardless of their specific state of residence. Future research could utilize Small Area Estimation (SAE) techniques to project these national findings onto local demographics using census-level data \citep{Zhang2014, Mercer2014}.
+
+\subsection{Strengths and Limitations}
+The primary strength of this study is the construction of a multi-dimensional index using a large, nationally representative sample. By combining objective measures like BMI with validated scales like the PHQ-9 and social factors like food security, the PBI provides a more comprehensive view of health than any single indicator alone.
+
+Limitations include the cross-sectional design of NHANES, which prevents causal inferences. Additionally, several components of the PBI (general health, sleep, cognitive difficulty) rely on self-reported data, which may be subject to recall or social desirability bias. Finally, the aforementioned geographic masking limits the ability to link these findings with state-level policies or environmental factors.
+
+\section{Conclusion}
+
+The Psychological Burden Index (PBI) offers a powerful tool for identifying cumulative stress in the US population. The stark disparities across income and racial lines emphasize that public health interventions must address the structural drivers of stress, including poverty and systemic inequity. While geographic masking prevents the creation of state-level maps, the demographic "map" provided by this study identifies the clear contours of vulnerability that should guide national health policy and resource allocation.
+
+\newpage
+
+\bibliographystyle{unsrtnat}
+\bibliography{../01-literature/references}
+
+\end{document}

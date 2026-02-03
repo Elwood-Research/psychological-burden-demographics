@@ -1,0 +1,5 @@
+initial: 9254
+after_merge: 5533
+after_component_na: 4738
+after_outliers: 4649
+after_categorical_5pct: 4525
